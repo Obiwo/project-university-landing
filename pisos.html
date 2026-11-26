@@ -21,8 +21,8 @@
             </a>
             <h1>Encuentra Pisos</h1>
             <p class="legal-lead">
-                Habitaciones verificadas cerca de la uni. Pisos compartidos y residencias,
-                con alguien al otro lado de WhatsApp.
+                Habitaciones y pisos para estudiantes.
+                Los mismos anuncios que publica la comunidad.
             </p>
             <a class="btn btn-on-red" href="/">
                 Volver
@@ -31,12 +31,15 @@
         </header>
 
         <div class="legal-body pisos-body">
-            <div class="mode-switch" role="group" aria-label="Tipo de alojamiento">
-                <button type="button" data-type="piso" aria-pressed="true">Pisos</button>
-                <button type="button" data-type="residencia" aria-pressed="false">Residencias</button>
+            <div class="mode-switch" id="type-switch" role="group" aria-label="Tipo de alojamiento">
+                <button type="button" data-type="" aria-pressed="true">Todos</button>
             </div>
 
             <div class="pisos-filters">
+                <label class="price-field pisos-search">
+                    <span>Buscar</span>
+                    <input id="piso-search" type="search" enterkeyhint="search" placeholder="Zona, ciudad o tipo" aria-label="Buscar anuncio de piso">
+                </label>
                 <label class="price-field">
                     <span>Precio desde</span>
                     <input id="price-min" type="number" inputmode="numeric" min="0" step="10" placeholder="0 €">
@@ -47,9 +50,8 @@
                 </label>
                 <div class="sort-switch" role="group" aria-label="Ordenar por">
                     <button type="button" data-sort="precio" aria-pressed="true">Precio</button>
-                    <button type="button" data-sort="companeros" aria-pressed="false">Compañeros</button>
+                    <button type="button" data-sort="habitaciones" aria-pressed="false">Habitaciones</button>
                 </div>
-                <button class="btn btn-solid pisos-publish" type="button" id="open-publish">Publicar</button>
             </div>
 
             <section class="cerca" aria-labelledby="cerca-title">
@@ -67,47 +69,6 @@
             </a>
         </div>
 
-        <dialog class="pisos-dialog" id="publish-dialog" aria-labelledby="publish-title">
-            <div class="pisos-sheet">
-                <header class="pisos-sheet-bar">
-                    <p>PUBLICAR</p>
-                    <button class="pisos-sheet-close" type="button" data-close>Cerrar</button>
-                </header>
-                <div class="pisos-sheet-body">
-                    <form class="pisos-form" id="publish-form" novalidate>
-                        <p class="eyebrow">TU OFERTA</p>
-                        <h2 id="publish-title">Publica un piso</h2>
-                        <p class="pisos-form-lead">Sale en el listado de esta comunidad. El destacado de la página se queda fijo.</p>
-
-                        <label class="field">
-                            <span>Título</span>
-                            <input name="titulo" type="text" required maxlength="80" placeholder="Habitación luminosa en el centro">
-                        </label>
-                        <label class="field">
-                            <span>Zona</span>
-                            <select name="zona" required></select>
-                        </label>
-                        <div class="pisos-form-row">
-                            <label class="field">
-                                <span>Precio al mes</span>
-                                <input name="precio" type="number" inputmode="numeric" min="1" max="5000" required placeholder="320">
-                            </label>
-                            <label class="field">
-                                <span>Compañeros</span>
-                                <input name="companeros" type="number" inputmode="numeric" min="0" max="12" required placeholder="2">
-                            </label>
-                        </div>
-                        <label class="field">
-                            <span>WhatsApp</span>
-                            <input name="whatsapp" type="tel" inputmode="tel" required maxlength="20" placeholder="600 000 000">
-                        </label>
-                        <p class="form-error" data-form-error hidden></p>
-                        <button class="btn btn-solid pisos-publish" type="submit">Publicar</button>
-                    </form>
-                </div>
-            </div>
-        </dialog>
-
         <footer class="site-footer">
             <nav class="footer-links">
                 <a href="/cookies">Cookies</a>
@@ -117,6 +78,8 @@
             <p>© 2026 Project University. Todos los derechos reservados.</p>
         </footer>
     </main>
+    <script src="https://www.gstatic.com/firebasejs/11.4.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore-compat.js"></script>
     <script src="pisos.js"></script>
 </body>
 </html>

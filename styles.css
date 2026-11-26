@@ -870,21 +870,32 @@ a {
 
 /* FOOTER */
 .site-footer {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: center;
-    justify-content: space-between;
-    gap: 24px;
+    column-gap: 24px;
     height: 20px;
-    padding: 0 57px 0 57px;
+    padding: 0 57px;
     background: var(--red);
     color: var(--black);
     flex-shrink: 0;
 }
 
 .footer-links {
+    grid-column: 2;
     display: flex;
     gap: 57px;
     align-items: center;
+    justify-content: center;
+}
+
+.site-footer p {
+    grid-column: 3;
+    justify-self: end;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .site-footer a,
@@ -2148,9 +2159,8 @@ a {
 }
 
 .mode-switch {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    width: min(420px, 100%);
+    display: flex;
+    width: min(640px, 100%);
     margin: 0 auto;
     padding: 5px;
     border-radius: 999px;
@@ -2167,6 +2177,8 @@ a {
 }
 
 .mode-switch button {
+    flex: 1 1 0;
+    min-width: 0;
     height: 48px;
     border: 0;
     border-radius: 999px;
@@ -2190,6 +2202,10 @@ a {
     background: var(--white);
     border-radius: var(--radius);
     padding: 16px;
+}
+
+.pisos-search {
+    flex: 1 1 100%;
 }
 
 .price-field {
@@ -2604,10 +2620,19 @@ a {
 }
 
 @media (max-width: 800px) {
+    .mode-switch button {
+        font-size: 15px;
+        padding: 0 8px;
+    }
+
     .pisos-filters {
         display: grid;
         grid-template-columns: 1fr 1fr;
         align-items: stretch;
+    }
+
+    .pisos-search {
+        grid-column: 1 / -1;
     }
 
     .sort-switch,

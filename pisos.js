@@ -1,236 +1,19 @@
+// Anuncios de pisos publicados en el panel. Lee la colección `pisos`.
 document.addEventListener("DOMContentLoaded", () => {
-    const EXTRA_KEY = "pu-pisos-publicados";
-    const ZONES = [
-        "Campos San Francisco",
-        "Río Ebro",
-        "Campus Plaza",
-        "Romareda",
-        "Centro",
-        "Actur",
-        "Delicias",
-        "San José",
-    ];
-
-    const seed = [
-        {
-            id: "p1",
-            type: "piso",
-            featured: true,
-            title: "Habitación luminosa a cuatro minutos de la facultad",
-            zone: "Campos San Francisco",
-            price: 320,
-            companions: 3,
-            detail: "Piso de estudiantes · gastos aparte",
-            phone: "34611000001",
-        },
-        {
-            id: "p2",
-            type: "piso",
-            featured: false,
-            title: "Ático con terraza para compartir",
-            zone: "Centro",
-            price: 410,
-            companions: 2,
-            detail: "Dos habitaciones libres",
-            phone: "34611000002",
-        },
-        {
-            id: "p3",
-            type: "piso",
-            featured: false,
-            title: "Habitación exterior junto al campus",
-            zone: "Río Ebro",
-            price: 275,
-            companions: 3,
-            detail: "A un paseo de la Escuela",
-            phone: "34611000003",
-        },
-        {
-            id: "p4",
-            type: "piso",
-            featured: false,
-            title: "Piso reformado al lado del campo",
-            zone: "Romareda",
-            price: 350,
-            companions: 4,
-            detail: "Cocina nueva · wifi incluido",
-            phone: "34611000004",
-        },
-        {
-            id: "p5",
-            type: "piso",
-            featured: false,
-            title: "Estudio individual en el campus",
-            zone: "Campus Plaza",
-            price: 490,
-            companions: 0,
-            detail: "Para quien quiere ir por libre",
-            phone: "34611000005",
-        },
-        {
-            id: "p6",
-            type: "piso",
-            featured: false,
-            title: "Habitación tranquila en el Actur",
-            zone: "Actur",
-            price: 250,
-            companions: 2,
-            detail: "Tranvía hasta el centro",
-            phone: "34611000006",
-        },
-        {
-            id: "p7",
-            type: "piso",
-            featured: false,
-            title: "Piso con patio en Delicias",
-            zone: "Delicias",
-            price: 240,
-            companions: 3,
-            detail: "Bici hasta San Francisco",
-            phone: "34611000007",
-        },
-        {
-            id: "p8",
-            type: "piso",
-            featured: false,
-            title: "Habitación amplia en San José",
-            zone: "San José",
-            price: 260,
-            companions: 1,
-            detail: "Solo un compañero",
-            phone: "34611000008",
-        },
-        {
-            id: "r1",
-            type: "residencia",
-            featured: true,
-            title: "Habitación individual con media pensión",
-            zone: "Río Ebro",
-            price: 575,
-            companions: 0,
-            detail: "Residencia del campus · limpieza incluida",
-            phone: "34612000001",
-        },
-        {
-            id: "r2",
-            type: "residencia",
-            featured: false,
-            title: "Colegio mayor junto a la facultad",
-            zone: "Campos San Francisco",
-            price: 620,
-            companions: 0,
-            detail: "Habitación individual",
-            phone: "34612000002",
-        },
-        {
-            id: "r3",
-            type: "residencia",
-            featured: false,
-            title: "Residencia en habitación doble",
-            zone: "Campus Plaza",
-            price: 540,
-            companions: 1,
-            detail: "Un compañero de habitación",
-            phone: "34612000003",
-        },
-        {
-            id: "r4",
-            type: "residencia",
-            featured: false,
-            title: "Residencia en pleno centro",
-            zone: "Centro",
-            price: 590,
-            companions: 0,
-            detail: "Habitación individual",
-            phone: "34612000004",
-        },
-        {
-            id: "r5",
-            type: "residencia",
-            featured: false,
-            title: "Residencia a un paso de Romareda",
-            zone: "Romareda",
-            price: 510,
-            companions: 1,
-            detail: "Habitación doble",
-            phone: "34612000005",
-        },
-        {
-            id: "r6",
-            type: "residencia",
-            featured: false,
-            title: "Residencia del Actur",
-            zone: "Actur",
-            price: 470,
-            companions: 0,
-            detail: "Habitación individual",
-            phone: "34612000006",
-        },
-    ];
-
-    const PHOTOS = {
-        p1: "assets/pisos/piso-san-francisco.jpg",
-        p2: "assets/pisos/piso-atico.jpg",
-        p3: "assets/pisos/piso-rio.jpg",
-        p4: "assets/pisos/piso-romareda.jpg",
-        p5: "assets/pisos/piso-estudio.jpg",
-        p6: "assets/pisos/piso-actur.jpg",
-        p7: "assets/pisos/piso-delicias.jpg",
-        p8: "assets/pisos/piso-sanjose.jpg",
-        r1: "assets/pisos/resi-rio.jpg",
-        r2: "assets/pisos/resi-mayor.jpg",
-        r3: "assets/pisos/resi-doble.jpg",
-        r4: "assets/pisos/resi-centro.jpg",
-        r5: "assets/pisos/resi-romareda.jpg",
-        r6: "assets/pisos/resi-actur.jpg",
-    };
-    const FALLBACK_PHOTO = "assets/pisos/piso-estudio.jpg";
+    const TYPE_ORDER = ["Habitación", "Piso", "Residencia"];
 
     const listEl = document.getElementById("piso-list");
     const countEl = document.getElementById("piso-count");
     const zonesEl = document.getElementById("zones");
+    const typeSwitch = document.getElementById("type-switch");
+    const searchInput = document.getElementById("piso-search");
     const minInput = document.getElementById("price-min");
     const maxInput = document.getElementById("price-max");
-    const dialog = document.getElementById("publish-dialog");
-    const form = document.getElementById("publish-form");
-    const formError = form.querySelector("[data-form-error]");
-    const zoneSelect = form.querySelector("select[name=zona]");
-    const publishTitle = document.getElementById("publish-title");
 
-    let type = "piso";
+    let listings = [];
+    let type = "";
     let sort = "precio";
     const zones = new Set();
-    let extras = readExtras();
-
-    ZONES.forEach((zone) => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "zone-chip";
-        button.textContent = zone;
-        button.setAttribute("aria-pressed", "false");
-        button.addEventListener("click", () => {
-            if (zones.has(zone)) zones.delete(zone);
-            else zones.add(zone);
-            button.setAttribute("aria-pressed", zones.has(zone) ? "true" : "false");
-            render();
-        });
-        zonesEl.append(button);
-
-        const option = document.createElement("option");
-        option.value = zone;
-        option.textContent = zone;
-        zoneSelect.append(option);
-    });
-
-    document.querySelectorAll(".mode-switch button").forEach((button) => {
-        button.addEventListener("click", () => {
-            type = button.dataset.type;
-            document.querySelectorAll(".mode-switch button").forEach((item) => {
-                item.setAttribute("aria-pressed", item === button ? "true" : "false");
-            });
-            render();
-        });
-    });
 
     document.querySelectorAll(".sort-switch button").forEach((button) => {
         button.addEventListener("click", () => {
@@ -242,134 +25,162 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
+    typeSwitch.addEventListener("click", (event) => {
+        const button = event.target.closest("button[data-type]");
+        if (!button) return;
+        type = button.dataset.type;
+        typeSwitch.querySelectorAll("button").forEach((item) => {
+            item.setAttribute("aria-pressed", item === button ? "true" : "false");
+        });
+        render();
+    });
+
+    searchInput.addEventListener("input", render);
     minInput.addEventListener("input", render);
     maxInput.addEventListener("input", render);
 
-    document.getElementById("open-publish").addEventListener("click", () => {
-        formError.hidden = true;
-        publishTitle.textContent = type === "piso" ? "Publica un piso" : "Publica una residencia";
-        dialog.showModal();
-    });
+    load();
 
-    dialog.querySelectorAll("[data-close]").forEach((button) => {
-        button.addEventListener("click", () => dialog.close());
-    });
+    async function load() {
+        countEl.textContent = "Cargando anuncios…";
+        listEl.replaceChildren();
+        if (!window.firebase) {
+            showLoadError();
+            return;
+        }
+        try {
+            if (!firebase.apps.length) {
+                firebase.initializeApp({
+                    apiKey: "AIzaSyDdM2Y3FrkKxkXppk7SmUAWWmOV5aay8fo",
+                    authDomain: "project-university-fire.firebaseapp.com",
+                    projectId: "project-university-fire",
+                    storageBucket: "project-university-fire.firebasestorage.app",
+                    messagingSenderId: "1084197803636",
+                    appId: "1:1084197803636:web:10dfc754c924af1a8be321",
+                });
+            }
+            const snapshot = await firebase.firestore().collection("pisos").get();
+            listings = snapshot.docs
+                .map(mapPiso)
+                .filter((item) => item.published && item.title)
+                .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title, "es"));
+            renderTypes();
+            renderZones();
+            render();
+        } catch (err) {
+            console.error("Error al cargar los pisos:", err);
+            showLoadError();
+        }
+    }
 
-    form.addEventListener("submit", (event) => {
-        event.preventDefault();
-        formError.hidden = true;
-        const data = new FormData(form);
-        const title = String(data.get("titulo") || "").trim();
-        const zone = String(data.get("zona") || "");
-        const price = Number(data.get("precio"));
-        const companions = Number(data.get("companeros"));
-        const phone = String(data.get("whatsapp") || "").replace(/\D/g, "");
+    function mapPiso(doc) {
+        const data = doc.data() || {};
+        return {
+            id: doc.id,
+            title: data.title || "",
+            photo: data.photo || "",
+            type: data.type || "Piso",
+            price: typeof data.price === "number" ? data.price : 0,
+            city: data.city || "",
+            zone: data.zone || "",
+            rooms: typeof data.rooms === "number" ? data.rooms : 0,
+            bathrooms: typeof data.bathrooms === "number" ? data.bathrooms : 0,
+            size: typeof data.size === "number" ? data.size : 0,
+            furnished: data.furnished === true,
+            expensesIncluded: data.expensesIncluded === true,
+            available: data.available || "",
+            phone: String(data.phone || "").replace(/\D/g, ""),
+            featured: data.featured === true,
+            order: typeof data.order === "number" ? data.order : 0,
+            published: data.published !== false,
+        };
+    }
 
-        if (title.length < 4) {
-            showError("Escribe un título un poco más claro.");
-            return;
-        }
-        if (!ZONES.includes(zone)) {
-            showError("Elige una zona.");
-            return;
-        }
-        if (!Number.isFinite(price) || price < 1) {
-            showError("El precio tiene que ser un número.");
-            return;
-        }
-        if (!Number.isInteger(companions) || companions < 0) {
-            showError("Indica cuántos compañeros hay.");
-            return;
-        }
-        if (phone.length < 9 || phone.length > 15) {
-            showError("El WhatsApp tiene que ser un teléfono válido.");
-            return;
-        }
-
-        extras.push({
-            id: `pub-${Date.now()}`,
-            type,
-            featured: false,
-            title,
-            zone,
-            price,
-            companions,
-            detail: "Publicado por un estudiante",
-            phone: phone.startsWith("34") ? phone : `34${phone.replace(/^0+/, "")}`,
-            photo: FALLBACK_PHOTO,
+    function renderTypes() {
+        const present = new Set(listings.map((item) => item.type));
+        const types = TYPE_ORDER.filter((item) => present.has(item));
+        present.forEach((item) => {
+            if (!types.includes(item)) types.push(item);
         });
-        writeExtras();
-        form.reset();
-        dialog.close();
-        zones.clear();
-        zonesEl.querySelectorAll(".zone-chip").forEach((chip) => chip.setAttribute("aria-pressed", "false"));
-        minInput.value = "";
-        maxInput.value = "";
-        render();
-        listEl.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-
-    render();
-
-    function readExtras() {
-        try {
-            const parsed = JSON.parse(localStorage.getItem(EXTRA_KEY) || "[]");
-            return Array.isArray(parsed) ? parsed : [];
-        } catch {
-            return [];
+        const current = typeSwitch.querySelector("button[aria-pressed='true']");
+        typeSwitch.replaceChildren();
+        const all = document.createElement("button");
+        all.type = "button";
+        all.dataset.type = "";
+        all.textContent = "Todos";
+        all.setAttribute("aria-pressed", !type ? "true" : "false");
+        typeSwitch.append(all);
+        types.forEach((name) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.dataset.type = name;
+            button.textContent = name;
+            button.setAttribute("aria-pressed", type === name ? "true" : "false");
+            typeSwitch.append(button);
+        });
+        if (current && !typeSwitch.querySelector("[aria-pressed='true']")) {
+            all.setAttribute("aria-pressed", "true");
+            type = "";
         }
     }
 
-    function writeExtras() {
-        try {
-            localStorage.setItem(EXTRA_KEY, JSON.stringify(extras));
-        } catch {
-            showError("No hemos podido guardar la oferta en este navegador.");
-        }
-    }
-
-    function showError(message) {
-        formError.hidden = false;
-        formError.textContent = message;
-    }
-
-    function allListings() {
-        return seed.concat(extras);
+    function renderZones() {
+        const names = [...new Set(listings.map((item) => item.zone).filter(Boolean))]
+            .sort((a, b) => a.localeCompare(b, "es"));
+        zonesEl.replaceChildren();
+        names.forEach((zone) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "zone-chip";
+            button.textContent = zone;
+            button.setAttribute("aria-pressed", zones.has(zone) ? "true" : "false");
+            button.addEventListener("click", () => {
+                if (zones.has(zone)) zones.delete(zone);
+                else zones.add(zone);
+                button.setAttribute("aria-pressed", zones.has(zone) ? "true" : "false");
+                render();
+            });
+            zonesEl.append(button);
+        });
     }
 
     function render() {
         const min = numberOrNull(minInput.value);
         const max = numberOrNull(maxInput.value);
-        let items = allListings().filter((item) => item.type === type);
+        const term = normalize(searchInput.value.trim());
+        let items = listings.slice();
+        if (type) items = items.filter((item) => item.type === type);
         if (zones.size) items = items.filter((item) => zones.has(item.zone));
+        if (term) {
+            items = items.filter((item) => normalize([item.title, item.type, item.city, item.zone, item.available].join(" ")).includes(term));
+        }
         if (min !== null) items = items.filter((item) => item.price >= min);
         if (max !== null) items = items.filter((item) => item.price <= max);
 
         items.sort((a, b) => {
-            if (sort === "companeros") {
-                return a.companions - b.companions || a.price - b.price;
-            }
-            return a.price - b.price || a.companions - b.companions;
+            if (sort === "habitaciones") return b.rooms - a.rooms || a.price - b.price;
+            return a.price - b.price || b.rooms - a.rooms;
         });
 
         const featured = items.find((item) => item.featured) || items[0] || null;
         const rest = featured ? items.filter((item) => item !== featured) : [];
-        const noun = labelCount(items.length, type);
-
-        countEl.textContent = items.length ? `${items.length} ${noun}` : `Ningún ${type === "piso" ? "piso" : "residencia"} con esos filtros`;
+        countEl.textContent = items.length
+            ? `${items.length} anuncio${items.length === 1 ? "" : "s"}`
+            : "Ningún anuncio con esos filtros";
         listEl.replaceChildren();
 
         if (!featured) {
             const empty = document.createElement("p");
             empty.className = "piso-empty";
-            empty.textContent = "Prueba con otra zona o abre un poco el precio.";
+            empty.textContent = listings.length
+                ? "Prueba con otra zona o abre un poco el precio."
+                : "Todavía no hay anuncios publicados.";
             listEl.append(empty);
             return;
         }
 
         listEl.append(featureCard(featured));
         if (!rest.length) return;
-
         const grid = document.createElement("div");
         grid.className = "piso-grid";
         rest.forEach((item) => grid.append(offerCard(item)));
@@ -385,14 +196,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const eyebrow = document.createElement("p");
         eyebrow.className = "eyebrow";
-        eyebrow.textContent = `DESTACADO · ${item.zone}`;
+        eyebrow.textContent = placeLabel(item);
 
         const title = document.createElement("h2");
         title.textContent = item.title;
 
         const detail = document.createElement("p");
         detail.className = "piso-detail";
-        detail.textContent = `${item.detail} · ${companionsLabel(item.companions)}`;
+        detail.textContent = facts(item).join(" · ");
 
         const price = document.createElement("p");
         price.className = "piso-feature-price";
@@ -402,12 +213,13 @@ document.addEventListener("DOMContentLoaded", () => {
         month.textContent = "/mes";
         price.append(amount, month);
 
-        copy.append(eyebrow, title, detail, price, waLink(item, "btn btn-on-black wa-btn"));
+        copy.append(eyebrow, title, detail, price);
+        const contact = waLink(item, "btn btn-on-black wa-btn");
+        if (contact) copy.append(contact);
 
         const photoWrap = document.createElement("div");
         photoWrap.className = "piso-feature-photo";
         photoWrap.append(listingPhoto(item));
-
         article.append(photoWrap, copy);
         return article;
     }
@@ -415,58 +227,78 @@ document.addEventListener("DOMContentLoaded", () => {
     function offerCard(item) {
         const article = document.createElement("article");
         article.className = "piso-card";
-
         const body = document.createElement("div");
         body.className = "piso-card-body";
 
         const eyebrow = document.createElement("p");
         eyebrow.className = "eyebrow";
-        eyebrow.textContent = item.zone;
+        eyebrow.textContent = placeLabel(item);
 
         const title = document.createElement("h3");
         title.textContent = item.title;
 
         const detail = document.createElement("p");
         detail.className = "piso-detail";
-        detail.textContent = item.detail;
+        detail.textContent = facts(item).slice(0, 3).join(" · ");
 
         const meta = document.createElement("p");
         meta.className = "piso-meta";
-        meta.textContent = companionsLabel(item.companions);
+        meta.textContent = item.available;
 
         const price = document.createElement("p");
         price.className = "piso-price";
-        price.textContent = `${item.price} €`;
+        price.append(document.createTextNode(`${item.price} €`));
         const month = document.createElement("span");
         month.textContent = "/mes";
         price.append(month);
 
-        body.append(eyebrow, title, detail, meta, price, waLink(item, "btn btn-solid wa-btn"));
+        body.append(eyebrow, title, detail, meta, price);
+        const contact = waLink(item, "btn btn-solid wa-btn");
+        if (contact) body.append(contact);
         article.append(listingPhoto(item, "piso-card-photo"), body);
         return article;
+    }
+
+    function facts(item) {
+        const lines = [];
+        if (item.available) lines.push(item.available);
+        if (item.rooms) lines.push(`${item.rooms} hab`);
+        if (item.bathrooms) lines.push(item.bathrooms === 1 ? "1 baño" : `${item.bathrooms} baños`);
+        if (item.size) lines.push(`${item.size} m²`);
+        if (item.furnished) lines.push("Amueblado");
+        if (item.expensesIncluded) lines.push("Gastos incluidos");
+        return lines;
+    }
+
+    function placeLabel(item) {
+        const place = [item.zone, item.city].filter(Boolean).join(", ");
+        return [item.type, place].filter(Boolean).join(" · ").toUpperCase();
     }
 
     function listingPhoto(item, className = "piso-photo") {
         const img = document.createElement("img");
         img.className = className;
-        img.src = item.photo || PHOTOS[item.id] || FALLBACK_PHOTO;
         img.alt = item.title;
+        img.src = photoSrc(item.photo);
         return img;
     }
 
+    function photoSrc(photo) {
+        if (!photo) return "assets/pisos/piso-estudio.jpg";
+        if (/^https:\/\//i.test(photo)) return photo;
+        return photo.replace(/^\//, "");
+    }
+
     function waLink(item, className) {
+        if (item.phone.length < 9) return null;
         const link = document.createElement("a");
         link.className = className;
-        link.href = waHref(item);
+        const text = `Hola, me interesa «${item.title}» en ${item.zone} (${item.price} €/mes).`;
+        link.href = `https://wa.me/${item.phone}?text=${encodeURIComponent(text)}`;
         link.target = "_blank";
         link.rel = "noopener noreferrer";
         link.append(phoneIcon(), document.createTextNode("Contactar por WhatsApp"));
         return link;
-    }
-
-    function waHref(item) {
-        const text = `Hola, me interesa «${item.title}» en ${item.zone} (${item.price} €/mes).`;
-        return `https://wa.me/${item.phone}?text=${encodeURIComponent(text)}`;
     }
 
     function phoneIcon() {
@@ -482,15 +314,17 @@ document.addEventListener("DOMContentLoaded", () => {
         return svg;
     }
 
-    function companionsLabel(count) {
-        if (count === 0) return "Sin compañeros";
-        if (count === 1) return "1 compañero";
-        return `${count} compañeros`;
+    function showLoadError() {
+        countEl.textContent = "";
+        listEl.replaceChildren();
+        const empty = document.createElement("p");
+        empty.className = "piso-empty";
+        empty.textContent = "No se pudieron cargar los anuncios.";
+        listEl.append(empty);
     }
 
-    function labelCount(count, kind) {
-        if (kind === "piso") return count === 1 ? "piso" : "pisos";
-        return count === 1 ? "residencia" : "residencias";
+    function normalize(text) {
+        return (text || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     }
 
     function numberOrNull(value) {

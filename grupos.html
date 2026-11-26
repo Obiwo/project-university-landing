@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grupos de WhatsApp · Project University</title>
+    <meta name="description" content="Grupos de WhatsApp de la comunidad universitaria de Aragón. Carreras, facultades y compraventa.">
+    <link rel="icon" href="assets/fav-icon.png" type="image/png">
+    <link rel="apple-touch-icon" href="assets/fav-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="theme-color" content="#ff0100">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="page grupos-page">
+        <header class="legal-hero pisos-hero">
+            <a class="legal-logo" href="/">
+                <img src="assets/logo-white.png" alt="Project University" width="88" height="88">
+            </a>
+            <p class="legal-kicker">WHATSAPP</p>
+            <h1>Grupos</h1>
+            <p class="legal-lead">
+                Carreras, facultades y compraventa.
+                Encuentra el tuyo y entra con un clic.
+            </p>
+            <a class="btn btn-on-red" href="/">
+                Volver
+                <img src="assets/arrow-red.svg" alt="" width="22" height="22">
+            </a>
+        </header>
+
+        <div class="legal-body grupos-body">
+            <form class="grupos-search" id="grupos-search" role="search">
+                <svg class="grupos-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.3-4.3"></path>
+                </svg>
+                <input id="grupos-q" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="Buscar grupo, curso, campus…" aria-label="Buscar grupo de WhatsApp">
+                <button class="grupos-clear" type="button" id="grupos-clear" hidden aria-label="Limpiar búsqueda">×</button>
+            </form>
+
+            <section class="grupos-featured-wrap" id="grupos-featured" hidden aria-labelledby="destacados-title">
+                <h2 class="grupos-block-title" id="destacados-title">Destacados</h2>
+                <div class="grupos-featured" id="grupos-featured-list"></div>
+            </section>
+
+            <p class="grupos-meta" id="grupos-meta" aria-live="polite"></p>
+            <div class="grupos-status" id="grupos-status" aria-live="polite">Cargando grupos…</div>
+            <button class="btn btn-solid grupos-retry" type="button" id="grupos-retry" hidden>Reintentar</button>
+            <div class="grupos-grid" id="grupos-list" aria-busy="true"></div>
+        </div>
+
+        <footer class="site-footer">
+            <nav class="footer-links">
+                <a href="/cookies">Cookies</a>
+                <a href="/#privacidad">Política de privacidad</a>
+                <a href="/#aviso-legal">Aviso Legal</a>
+            </nav>
+            <p>© 2026 Project University. Todos los derechos reservados.</p>
+        </footer>
+    </main>
+    <script src="https://www.gstatic.com/firebasejs/11.4.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore-compat.js"></script>
+    <script src="grupos-icons.js"></script>
+    <script src="grupos.js"></script>
+</body>
+</html>

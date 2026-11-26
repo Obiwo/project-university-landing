@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tablón de anuncios · Project University</title>
+    <meta name="description" content="Anuncios de estudiantes para estudiantes. Apuntes, clases, empleo, proyectos y dudas.">
+    <link rel="icon" href="assets/fav-icon.png" type="image/png">
+    <link rel="apple-touch-icon" href="assets/fav-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="theme-color" content="#ff0100">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="page tablon-page">
+        <header class="legal-hero pisos-hero">
+            <a class="legal-logo" href="/">
+                <img src="assets/logo-white.png" alt="Project University" width="88" height="88">
+            </a>
+            <p class="legal-kicker">ANUNCIOS</p>
+            <h1>Tablón</h1>
+            <p class="legal-lead">
+                De estudiantes para estudiantes.
+                Apuntes, clases, empleo y dudas.
+            </p>
+            <a class="btn btn-on-red" href="/">
+                Volver
+                <img src="assets/arrow-red.svg" alt="" width="22" height="22">
+            </a>
+        </header>
+
+        <div class="legal-body tablon-body">
+            <form class="tablon-search" id="tablon-search" role="search">
+                <svg class="tablon-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.3-4.3"></path>
+                </svg>
+                <input id="tablon-q" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="Buscar anuncio, carrera, centro o curso…" aria-label="Buscar anuncio">
+                <button class="tablon-clear" type="button" id="tablon-clear" hidden aria-label="Limpiar búsqueda">×</button>
+            </form>
+
+            <div class="tablon-filters" id="tablon-filters" role="group" aria-label="Categorías"></div>
+            <p class="tablon-meta" id="tablon-meta" aria-live="polite"></p>
+            <div class="tablon-status" id="tablon-status" aria-live="polite">Cargando anuncios…</div>
+            <button class="btn btn-solid tablon-retry" type="button" id="tablon-retry" hidden>Reintentar</button>
+            <div class="tablon-list" id="tablon-list" aria-busy="true"></div>
+        </div>
+
+        <footer class="site-footer">
+            <nav class="footer-links">
+                <a href="/cookies">Cookies</a>
+                <a href="/#privacidad">Política de privacidad</a>
+                <a href="/#aviso-legal">Aviso Legal</a>
+            </nav>
+            <p>© 2026 Project University. Todos los derechos reservados.</p>
+        </footer>
+    </main>
+    <script src="https://www.gstatic.com/firebasejs/11.4.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore-compat.js"></script>
+    <script src="tablon.js"></script>
+</body>
+</html>

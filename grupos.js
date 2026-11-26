@@ -40,12 +40,6 @@ document.addEventListener("DOMContentLoaded", () => {
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "");
 
-    const lighten = (hex, amount) => {
-        const n = parseInt(hex.slice(1), 16);
-        const mix = (channel) => Math.round(channel + (255 - channel) * amount);
-        return `rgb(${mix((n >> 16) & 255)}, ${mix((n >> 8) & 255)}, ${mix(n & 255)})`;
-    };
-
     const strokeIcon = (name, className) => {
         const icons = window.GRUPOS_ICONS || {};
         const inner = icons[name] || icons[DEFAULT_ICON] || "";
@@ -154,11 +148,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const sectionKey = (section) => section.id || section.name;
 
-    const brand = (icon, color, className) => {
-        const safe = isColor(color) ? color : DEFAULT_COLOR;
-        const style = `background-image:linear-gradient(135deg, ${lighten(safe, 0.18)}, ${safe})`;
-        return `<span class="${className}" style="${style}">${strokeIcon(icon || DEFAULT_ICON, "")}</span>`;
-    };
+    const brand = (icon, className) => `<span class="${className}">${strokeIcon(icon || DEFAULT_ICON, "")}</span>`;
 
     const avatar = (group) => {
         if (isHttps(group.photo)) {
@@ -182,11 +172,10 @@ document.addEventListener("DOMContentLoaded", () => {
         featuredWrap.hidden = false;
         featuredList.innerHTML = cards.map(({ group, trending }) => {
             const category = categories.find((item) => item.name === group.category);
-            const color = isColor(category?.color) ? category.color : DEFAULT_COLOR;
             const icon = category?.icon || DEFAULT_ICON;
             const media = isHttps(group.photo)
                 ? `<img class="featured-photo" src="${esc(group.photo.trim())}" alt="">`
-                : brand(icon, color, "featured-mark");
+                : brand(icon, "featured-mark");
             const kicker = trending ? "En tendencia" : "Destacado";
             const kickerIcon = trending ? "TrendingUp" : "Flame";
             return `<a class="featured-card" href="${esc(group.url.trim())}" target="_blank" rel="noopener noreferrer" data-group-id="${esc(group.id)}">
@@ -212,13 +201,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
         list.innerHTML = sections.map((section) => {
             const key = sectionKey(section);
-            const color = isColor(section.color) ? section.color : DEFAULT_COLOR;
             const icon = section.icon || DEFAULT_ICON;
             const title = `<span class="grupo-card-copy"><h3>${esc(section.name)}</h3>${section.description ? `<p>${esc(section.description)}</p>` : ""}</span>`;
 
             if (!section.groups.length) {
                 return `<a class="grupo-compact grupo-tilt" href="${esc(section.url)}" target="_blank" rel="noopener noreferrer">
-                    <span class="grupo-card-id">${brand(icon, color, "grupo-brand")}${title}</span>
+                    <span class="grupo-card-id">${brand(icon, "grupo-brand")}${title}</span>
                     <span class="grupo-wa">${strokeIcon("ExternalLink", "")}</span>
                 </a>`;
             }
@@ -226,7 +214,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const open = !collapsed.has(key);
             const rows = [
                 ...(section.url ? [{
-                    html: row(`Entrar a ${section.name}`, section.url, "", `<span class="grupo-mini" style="color:${color};background:${lighten(color, 0.88)};border-color:${lighten(color, 0.7)}">${strokeIcon(icon, "")}</span>`),
+                    html: row(`Entrar a ${section.name}`, section.url, "", `<span class="grupo-mini">${strokeIcon(icon, "")}</span>`),
                 }] : []),
                 ...section.groups.map((group) => ({
                     html: row(group.name, group.url.trim(), group.id, avatar(group)),
@@ -235,7 +223,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             return `<article class="grupo-card grupo-tilt${open ? " is-open" : ""}">
                 <div class="grupo-card-head">
-                    <div class="grupo-card-id">${brand(icon, color, "grupo-brand")}${title}</div>
+                    <div class="grupo-card-id">${brand(icon, "grupo-brand")}${title}</div>
                     <button class="grupo-count" type="button" data-toggle="${esc(key)}" data-name="${esc(section.name)}" aria-expanded="${open ? "true" : "false"}" aria-controls="rows-${esc(key)}" aria-label="${open ? "Ocultar" : "Mostrar"} los grupos de ${esc(section.name)}">
                         ${rows.length}
                         ${strokeIcon("ChevronDown", "grupo-chevron")}

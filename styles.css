@@ -1565,7 +1565,8 @@ a {
 .legal-kicker,
 .legal-hero h1,
 .legal-lead,
-.legal-hero .btn {
+.legal-hero .btn,
+.grupos-actions {
     position: relative;
     z-index: 1;
 }
@@ -2841,11 +2842,153 @@ a {
     height: 24px;
 }
 
+.grupos-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    width: min(640px, 100%);
+    margin-top: 22px;
+}
+
+.grupos-stat,
+.grupos-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 40px;
+    margin: 0;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--white);
+    color: var(--black);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+}
+
+.grupos-action {
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.grupos-action:hover,
+.grupos-action:focus-visible {
+    background: var(--black);
+    color: var(--white);
+}
+
+.grupos-action:focus-visible {
+    outline: 3px solid var(--black);
+    outline-offset: 3px;
+}
+
 .grupos-meta {
     min-height: 1.2em;
     font-size: 18px;
     font-weight: 700;
     letter-spacing: -0.06em;
+}
+
+.grupos-aviso {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: min(420px, calc(100% - 32px));
+    max-height: calc(100% - 32px);
+    margin: 0;
+    padding: 0;
+    overflow: auto;
+    border: 0;
+    border-radius: 28px;
+    background: var(--white);
+    color: var(--black);
+    box-shadow: 0 24px 60px rgb(0 0 0 / 28%);
+    transform: translate(-50%, -50%);
+}
+
+.grupos-aviso::backdrop {
+    background: rgb(255 255 255 / 28%);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.grupos-aviso form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 24px;
+}
+
+.grupos-aviso-kicker {
+    color: var(--red);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.grupos-aviso-text {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    line-height: 1.35;
+    white-space: pre-wrap;
+}
+
+.grupos-aviso-next {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+}
+
+.grupos-aviso-next[hidden] {
+    display: none;
+}
+
+.grupos-aviso-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.grupos-aviso-ig,
+.grupos-aviso-go,
+.grupos-aviso-cancel {
+    height: 48px;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    cursor: pointer;
+}
+
+.grupos-aviso-ig[hidden],
+.grupos-aviso-go[hidden] {
+    display: none;
+}
+
+.grupos-aviso-ig,
+.grupos-aviso-go {
+    border: 0;
+    color: var(--white);
+}
+
+.grupos-aviso-ig {
+    background: var(--black);
+}
+
+.grupos-aviso-go {
+    background: var(--red);
+}
+
+.grupos-aviso-cancel {
+    border: 0;
+    background: transparent;
+    color: var(--black);
 }
 
 .grupos-status {

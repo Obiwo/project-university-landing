@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Grupos de WhatsApp · Project University</title>
-    <meta name="description" content="Grupos de WhatsApp de la comunidad universitaria de Aragón. Carreras, facultades y compraventa.">
+    <meta name="description" content="Carreras, compra venta, pisos y muchos más. Encuentra el tuyo y entra con un click.">
     <link rel="icon" href="assets/fav-icon.png" type="image/png">
     <link rel="apple-touch-icon" href="assets/fav-icon.png">
     <link rel="manifest" href="site.webmanifest">
@@ -23,13 +23,33 @@
             <p class="legal-kicker">WHATSAPP</p>
             <h1>Grupos</h1>
             <p class="legal-lead">
-                Carreras, facultades y compraventa.
-                Encuentra el tuyo y entra con un clic.
+                Carreras, compra venta, pisos y muchos más.<br>
+                Encuentra el tuyo y entra con un click.
             </p>
             <a class="btn btn-on-red" href="/">
                 Volver
                 <img src="assets/arrow-red.svg" alt="" width="22" height="22">
             </a>
+            <div class="grupos-actions">
+                <p class="grupos-stat">
+                    <span aria-hidden="true">📁</span>
+                    <strong id="grupos-cat-count">–</strong>
+                    <span id="grupos-cat-label">categorías</span>
+                </p>
+                <p class="grupos-stat">
+                    <span aria-hidden="true">👥</span>
+                    <strong id="grupos-group-count">–</strong>
+                    <span id="grupos-group-label">grupos</span>
+                </p>
+                <button class="grupos-action" type="button" id="grupos-copy">
+                    <span aria-hidden="true">📋</span>
+                    <span id="grupos-copy-label">Copiar</span>
+                </button>
+                <button class="grupos-action" type="button" id="grupos-share">
+                    <span aria-hidden="true">📤</span>
+                    <span id="grupos-share-label">Compartir</span>
+                </button>
+            </div>
         </header>
 
         <div class="legal-body grupos-body">
@@ -62,6 +82,18 @@
             <p>© 2026 Project University. Todos los derechos reservados.</p>
         </footer>
     </main>
+    <dialog class="grupos-aviso" id="grupos-aviso" aria-labelledby="grupos-aviso-title">
+        <form method="dialog">
+            <p class="grupos-aviso-kicker" id="grupos-aviso-title">Importante</p>
+            <p class="grupos-aviso-text" id="grupos-aviso-text"></p>
+            <p class="grupos-aviso-next" id="grupos-aviso-next" hidden>Ya puedes entrar al grupo.</p>
+            <div class="grupos-aviso-actions">
+                <button class="grupos-aviso-ig" type="button" id="grupos-aviso-ig" hidden>📷 Seguir en Instagram</button>
+                <button class="grupos-aviso-go" type="button" id="grupos-aviso-go">Entrar al grupo</button>
+                <button class="grupos-aviso-cancel" type="submit" value="cancel">Ahora no</button>
+            </div>
+        </form>
+    </dialog>
     <script src="https://www.gstatic.com/firebasejs/11.4.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore-compat.js"></script>
     <script src="grupos-icons.js"></script>

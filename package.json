@@ -1,0 +1,7 @@
+{
+  "name": "project-university-landing",
+  "private": true,
+  "scripts": {
+    "deploy": "npx -y firebase-tools@latest deploy --only hosting --project project-university-fire --non-interactive"
+  }
+}

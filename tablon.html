@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tablón de anuncios · Project University</title>
-    <meta name="description" content="Anuncios de estudiantes para estudiantes. Apuntes, clases, empleo, proyectos y dudas.">
+    <meta name="description" content="Eventos, colaboraciones, promociones y novedades de Project University.">
     <link rel="icon" href="assets/fav-icon.png" type="image/png">
     <link rel="apple-touch-icon" href="assets/fav-icon.png">
     <link rel="manifest" href="site.webmanifest">
@@ -22,10 +22,7 @@
             </a>
             <p class="legal-kicker">ANUNCIOS</p>
             <h1>Tablón</h1>
-            <p class="legal-lead">
-                De estudiantes para estudiantes.
-                Apuntes, clases, empleo y dudas.
-            </p>
+            <p class="legal-lead">Eventos · Colaboraciones · Más</p>
             <a class="btn btn-on-red" href="/">
                 Volver
                 <img src="assets/arrow-red.svg" alt="" width="22" height="22">
@@ -33,20 +30,10 @@
         </header>
 
         <div class="legal-body tablon-body">
-            <form class="tablon-search" id="tablon-search" role="search">
-                <svg class="tablon-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="11" cy="11" r="8"></circle>
-                    <path d="m21 21-4.3-4.3"></path>
-                </svg>
-                <input id="tablon-q" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="Buscar anuncio, carrera, centro o curso…" aria-label="Buscar anuncio">
-                <button class="tablon-clear" type="button" id="tablon-clear" hidden aria-label="Limpiar búsqueda">×</button>
-            </form>
-
-            <div class="tablon-filters" id="tablon-filters" role="group" aria-label="Categorías"></div>
-            <p class="tablon-meta" id="tablon-meta" aria-live="polite"></p>
+            <div class="tablon-filters" id="tablon-filters" role="group" aria-label="Tipo de anuncio" hidden></div>
             <div class="tablon-status" id="tablon-status" aria-live="polite">Cargando anuncios…</div>
             <button class="btn btn-solid tablon-retry" type="button" id="tablon-retry" hidden>Reintentar</button>
-            <div class="tablon-list" id="tablon-list" aria-busy="true"></div>
+            <div class="tablon-grid" id="tablon-grid" aria-busy="true"></div>
         </div>
 
         <footer class="site-footer">
@@ -58,6 +45,17 @@
             <p>© 2026 Project University. Todos los derechos reservados.</p>
         </footer>
     </main>
+
+    <dialog class="tablon-dialog" id="tablon-dialog" aria-labelledby="tablon-dialog-title">
+        <div class="tablon-sheet">
+            <header class="tablon-sheet-bar">
+                <p class="tablon-sheet-title" id="tablon-dialog-title"></p>
+                <button class="tablon-sheet-close" type="button" id="tablon-dialog-close">Cerrar</button>
+            </header>
+            <div class="tablon-sheet-body" id="tablon-dialog-body"></div>
+        </div>
+    </dialog>
+
     <script src="https://www.gstatic.com/firebasejs/11.4.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore-compat.js"></script>
     <script src="tablon.js"></script>

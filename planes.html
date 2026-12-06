@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tablón de anuncios · Project University</title>
-    <meta name="description" content="Eventos, colaboraciones, promociones y novedades de Project University.">
+    <title>Planes · Project University</title>
+    <meta name="description" content="Los mejores planes y descuentos para universitarios en Zaragoza: eventos, descuentos y collabs.">
     <link rel="icon" href="assets/fav-icon.png" type="image/png">
     <link rel="apple-touch-icon" href="assets/fav-icon.png">
     <link rel="manifest" href="site.webmanifest">
@@ -15,25 +15,26 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <main class="page tablon-page">
+    <main class="page planes-page">
         <header class="legal-hero pisos-hero">
             <a class="legal-logo" href="/">
                 <img src="assets/logo-white.png" alt="Project University" width="88" height="88">
             </a>
-            <p class="legal-kicker">ANUNCIOS</p>
-            <h1>Tablón</h1>
-            <p class="legal-lead">Eventos · Colaboraciones · Más</p>
+            <p class="legal-kicker">DESCUBRE</p>
+            <h1>Planes</h1>
+            <p class="legal-lead">Los mejores planes y descuentos para universitarios en Zaragoza.</p>
             <a class="btn btn-on-red" href="/">
                 Volver
                 <img src="assets/arrow-red.svg" alt="" width="22" height="22">
             </a>
         </header>
 
-        <div class="legal-body tablon-body">
-            <div class="tablon-filters" id="tablon-filters" role="group" aria-label="Tipo de anuncio" hidden></div>
-            <div class="tablon-status" id="tablon-status" aria-live="polite">Cargando anuncios…</div>
-            <button class="btn btn-solid tablon-retry" type="button" id="tablon-retry" hidden>Reintentar</button>
-            <div class="tablon-grid" id="tablon-grid" aria-busy="true"></div>
+        <div class="legal-body planes-body">
+            <div class="planes-filters" id="planes-tabs" role="group" aria-label="Tipo de plan" hidden></div>
+            <div class="planes-filters planes-types" id="planes-types" role="group" aria-label="Tipo de descuento" hidden></div>
+            <div class="planes-status" id="planes-status" aria-live="polite">Cargando planes…</div>
+            <button class="btn btn-solid planes-retry" type="button" id="planes-retry" hidden>Reintentar</button>
+            <div class="planes-grid" id="planes-grid" aria-busy="true"></div>
         </div>
 
         <footer class="site-footer">
@@ -46,18 +47,18 @@
         </footer>
     </main>
 
-    <dialog class="tablon-dialog" id="tablon-dialog" aria-labelledby="tablon-dialog-title">
-        <div class="tablon-sheet">
-            <header class="tablon-sheet-bar">
-                <p class="tablon-sheet-title" id="tablon-dialog-title"></p>
-                <button class="tablon-sheet-close" type="button" id="tablon-dialog-close">Cerrar</button>
+    <dialog class="planes-dialog" id="planes-dialog" aria-labelledby="planes-dialog-title">
+        <div class="planes-sheet">
+            <header class="planes-sheet-bar">
+                <p class="planes-sheet-title" id="planes-dialog-title"></p>
+                <button class="planes-sheet-close" type="button" id="planes-dialog-close">Cerrar</button>
             </header>
-            <div class="tablon-sheet-body" id="tablon-dialog-body"></div>
+            <div class="planes-sheet-body" id="planes-dialog-body"></div>
         </div>
     </dialog>
 
     <script src="https://www.gstatic.com/firebasejs/11.4.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore-compat.js"></script>
-    <script src="tablon.js"></script>
+    <script src="planes.js"></script>
 </body>
 </html>

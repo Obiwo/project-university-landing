@@ -250,7 +250,7 @@ a {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 200px minmax(0, 1fr) minmax(0, 1fr);
     grid-template-rows: 200px minmax(0, 1fr);
     grid-template-areas:
-        "pisos viajes logo tablon tablon"
+        "pisos viajes logo planes planes"
         "pisos viajes multi  multi  multi";
     gap: var(--gap);
 }
@@ -605,8 +605,8 @@ a {
     .card-grupos:focus-within,
     .card-salseo:hover,
     .card-salseo:focus-within,
-    .card-tablon:hover,
-    .card-tablon:focus-within,
+    .card-planes:hover,
+    .card-planes:focus-within,
     .card-pisos:hover,
     .card-pisos:focus-within,
     .card-viajes:hover,
@@ -614,8 +614,8 @@ a {
         transform: scale(0.985);
     }
 
-    .card-tablon:hover .art-notas,
-    .card-tablon:focus-within .art-notas {
+    .card-planes:hover .art-notas,
+    .card-planes:focus-within .art-notas {
         transform: scale(1.08) rotate(-6deg);
     }
 
@@ -662,9 +662,9 @@ a {
     to { transform: rotate(360deg); }
 }
 
-/* TABLÓN */
-.card-tablon {
-    grid-area: tablon;
+/* PLANES */
+.card-planes {
+    grid-area: planes;
     min-width: 0;
     background: var(--red);
     color: var(--white);
@@ -678,16 +678,16 @@ a {
     transition: background-color 0.5s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.card-tablon:hover,
-.card-tablon:focus-within {
+.card-planes:hover,
+.card-planes:focus-within {
     background: var(--black);
 }
 
-.card-tablon .card-copy {
+.card-planes .card-copy {
     flex: 0 0 auto;
 }
 
-.card-tablon .btn {
+.card-planes .btn {
     display: flex;
     flex: 1 1 auto;
     width: auto;
@@ -695,25 +695,25 @@ a {
     min-width: 181px;
 }
 
-.card-tablon .eyebrow {
+.card-planes .eyebrow {
     font-size: 16px;
     transition: color 0.5s ease;
 }
 
-.card-tablon:hover .eyebrow,
-.card-tablon:focus-within .eyebrow {
+.card-planes:hover .eyebrow,
+.card-planes:focus-within .eyebrow {
     color: var(--red);
 }
 
-.card-tablon h2 {
+.card-planes h2 {
     font-size: 56px;
 }
 
-.card-tablon .subtitle {
+.card-planes .subtitle {
     font-size: 20px;
 }
 
-.card-tablon .art-notas {
+.card-planes .art-notas {
     display: none;
 }
 
@@ -990,7 +990,7 @@ a {
             "grupos grupos grupos"
             "salseo salseo pisos"
             "viajes logo   pisos"
-            "viajes tablon tablon"
+            "viajes planes planes"
             "multi  multi  multi";
         padding-bottom: var(--pad);
     }
@@ -1000,7 +1000,7 @@ a {
     .card-pisos { grid-area: pisos; width: auto; }
     .card-viajes { grid-area: viajes; width: auto; }
     .card-logo { grid-area: logo; width: auto; height: auto; }
-    .card-tablon { grid-area: tablon; }
+    .card-planes { grid-area: planes; }
     .card-multi { grid-area: multi; }
 
     .card-grupos,
@@ -1013,7 +1013,7 @@ a {
 
     .card-grupos h2,
     .card-salseo h2,
-    .card-tablon h2 {
+    .card-planes h2 {
         font-size: 56px;
     }
 
@@ -1025,7 +1025,7 @@ a {
     .card-salseo .btn,
     .card-pisos .btn,
     .card-viajes .btn,
-    .card-tablon .btn {
+    .card-planes .btn {
         height: 38px;
         min-width: 134px;
         width: 134px;
@@ -1061,7 +1061,7 @@ a {
     }
 
     .card-pisos .eyebrow,
-    .card-tablon .eyebrow {
+    .card-planes .eyebrow {
         font-size: 13px;
     }
 
@@ -1073,7 +1073,7 @@ a {
     .card-pisos .subtitle,
     .card-viajes .subtitle,
     .card-salseo .subtitle,
-    .card-tablon .subtitle {
+    .card-planes .subtitle {
         font-size: 18px;
     }
 
@@ -1116,7 +1116,7 @@ a {
         height: 130px;
     }
 
-    .card-tablon {
+    .card-planes {
         flex-direction: column;
         align-items: flex-start;
         justify-content: center;
@@ -1125,15 +1125,15 @@ a {
     }
 
     /* El texto deja libre el hueco de la ilustración */
-    .card-tablon .card-copy {
+    .card-planes .card-copy {
         max-width: calc(100% - 157px);
     }
 
-    .card-tablon .subtitle {
+    .card-planes .subtitle {
         text-wrap: balance;
     }
 
-    .card-tablon .btn {
+    .card-planes .btn {
         margin-top: 24px;
         margin-left: 0;
         flex: 0 0 auto;
@@ -1144,7 +1144,7 @@ a {
         align-self: stretch;
     }
 
-    .card-tablon .art-notas {
+    .card-planes .art-notas {
         display: block;
         width: 201px;
         height: 201px;
@@ -1325,7 +1325,7 @@ a {
             "grupos grupos grupos grupos"
             "salseo salseo salseo pisos"
             "viajes logo   logo   pisos"
-            "viajes tablon tablon tablon"
+            "viajes planes planes planes"
             "multi  multi  multi  multi";
         padding-bottom: var(--pad);
     }
@@ -1334,7 +1334,7 @@ a {
     .card-salseo,
     .card-pisos,
     .card-viajes,
-    .card-tablon {
+    .card-planes {
         padding: 16px;
         flex-direction: column;
         justify-content: center;
@@ -1346,7 +1346,7 @@ a {
     }
 
     .card-salseo h2,
-    .card-tablon h2,
+    .card-planes h2,
     .card-pisos h2,
     .card-viajes h2 {
         font-size: 24px;
@@ -1357,21 +1357,18 @@ a {
     }
 
     .card-salseo .subtitle,
-    .card-tablon .subtitle,
+    .card-planes .subtitle,
     .card-pisos .subtitle,
     .card-viajes .subtitle {
         font-size: 10px;
     }
 
-    .card-pisos .eyebrow {
+    .card-pisos .eyebrow,
+    .card-planes .eyebrow {
         font-size: 7px;
     }
 
-    .card-tablon .eyebrow {
-        display: none;
-    }
-
-    .card-tablon .card-copy {
+    .card-planes .card-copy {
         max-width: calc(100% - 74px);
     }
 
@@ -1389,7 +1386,7 @@ a {
         gap: 6px;
     }
 
-    .card-tablon .btn {
+    .card-planes .btn {
         flex: 0 0 auto;
         height: 25px;
         width: 100%;
@@ -1453,7 +1450,7 @@ a {
         height: 57px;
     }
 
-    .card-tablon .art-notas {
+    .card-planes .art-notas {
         width: 93px;
         height: 117px;
         right: -8px;
@@ -3365,22 +3362,22 @@ a {
     }
 }
 
-/* ========== TABLÓN ========== */
-.tablon-locked {
+/* ========== PLANES ========== */
+.planes-locked {
     overflow: hidden;
 }
 
-.tablon-body {
+.planes-body {
     gap: 22px;
 }
 
-.tablon-filters {
+.planes-filters {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
 }
 
-.tablon-filters button {
+.planes-filters button {
     border: 2px solid var(--black);
     border-radius: 999px;
     background: var(--white);
@@ -3395,43 +3392,59 @@ a {
     cursor: pointer;
 }
 
-.tablon-filters button[aria-pressed="true"] {
+.planes-filters button[aria-pressed="true"] {
     background: var(--red);
     border-color: var(--red);
     color: var(--white);
 }
 
-.tablon-status,
-.tablon-empty {
+/* Tipos de descuento: van pegados a las pestañas y se marcan en negro */
+.planes-types {
+    margin-top: -10px;
+}
+
+.planes-types button {
+    border-color: var(--white);
+    padding: 7px 14px;
+    font-size: 13px;
+}
+
+.planes-types button[aria-pressed="true"] {
+    background: var(--black);
+    border-color: var(--black);
+}
+
+.planes-status,
+.planes-empty {
     font-size: 18px;
     font-weight: 700;
     letter-spacing: -0.06em;
 }
 
-.tablon-empty {
+.planes-empty {
     grid-column: 1 / -1;
     padding: 28px 0;
 }
 
-.tablon-filters[hidden],
-.tablon-status:empty,
-.tablon-status[hidden],
-.tablon-retry[hidden] {
+.planes-filters[hidden],
+.planes-status:empty,
+.planes-status[hidden],
+.planes-retry[hidden] {
     display: none;
 }
 
-.tablon-retry {
+.planes-retry {
     align-self: flex-start;
 }
 
-.tablon-grid {
+.planes-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--gap);
 }
 
-/* Tarjeta de anuncio: cartel, lo esencial y un botón */
-.ad {
+/* Tarjeta de un plan: foto en formato de post (4:5), lo esencial y, si lo lleva, un botón */
+.plan {
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -3440,45 +3453,40 @@ a {
     color: var(--black);
 }
 
-.ad-media {
+.plan-media {
     position: relative;
     aspect-ratio: 4 / 5;
     overflow: hidden;
     background: var(--black);
 }
 
-.ad-media img {
+.plan-photo {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
 
-/* Sin cartel: el bloque negro crece para igualar la altura de la fila */
-.ad.is-plain .ad-media {
+/* Sin foto: un bloque rojo liso con el logo, que crece para igualar la altura de la fila */
+.plan.is-plain .plan-media {
     flex: 1 0 auto;
     aspect-ratio: 16 / 9;
-    display: flex;
-    align-items: flex-end;
-    padding: 18px;
+    display: grid;
+    place-items: center;
+    background: var(--red);
 }
 
-.ad.is-plain .ad-body {
+.plan.is-plain .plan-body {
     flex: 0 0 auto;
 }
 
-.ad-media-word {
-    min-width: 0;
-    color: var(--white);
-    font-size: clamp(26px, 3.4vw, 34px);
-    font-weight: 800;
-    letter-spacing: -0.08em;
-    line-height: 0.9;
-    overflow-wrap: anywhere;
-    text-transform: uppercase;
+.plan-logo {
+    width: 30%;
+    max-width: 104px;
+    height: auto;
 }
 
-.ad-flags {
+.plan-flags {
     position: absolute;
     top: 14px;
     left: 14px;
@@ -3488,14 +3496,14 @@ a {
     gap: 6px;
 }
 
-.ad-flag {
+.plan-flag {
     display: inline-flex;
     align-items: center;
     height: 28px;
     padding: 0 12px;
     border-radius: 999px;
     background: var(--white);
-    color: var(--black);
+    color: var(--red);
     font-size: 12px;
     font-weight: 800;
     letter-spacing: -0.04em;
@@ -3503,23 +3511,16 @@ a {
     white-space: nowrap;
 }
 
-.ad-flag-ultimas {
+.plan-flag-star {
     background: var(--red);
     color: var(--white);
 }
 
-.ad-flag-agotado,
-.ad-flag-finalizado {
+.plan.is-plain .plan-flag-star {
     background: var(--black);
-    color: var(--white);
-    box-shadow: 0 0 0 2px var(--white);
 }
 
-.ad-flag-badge {
-    color: var(--red);
-}
-
-.ad-day {
+.plan-day {
     position: absolute;
     top: 14px;
     right: 14px;
@@ -3535,7 +3536,7 @@ a {
     text-transform: uppercase;
 }
 
-.ad-day strong {
+.plan-day strong {
     display: block;
     margin-bottom: 2px;
     color: var(--red);
@@ -3544,14 +3545,14 @@ a {
     line-height: 0.95;
 }
 
-.ad-body {
+.plan-body {
     flex: 1;
     display: flex;
     flex-direction: column;
     padding: 18px 18px 20px;
 }
 
-.ad-category {
+.plan-category {
     color: var(--red);
     font-size: 13px;
     font-weight: 800;
@@ -3559,8 +3560,7 @@ a {
     text-transform: uppercase;
 }
 
-.ad-body h2,
-.tablon-offer h2 {
+.plan-body h2 {
     margin-top: 6px;
     font-size: clamp(24px, 2.6vw, 30px);
     font-weight: 800;
@@ -3570,7 +3570,7 @@ a {
     overflow-wrap: anywhere;
 }
 
-.ad-when {
+.plan-when {
     margin-top: 10px;
     font-size: 15px;
     font-weight: 700;
@@ -3578,7 +3578,7 @@ a {
     text-transform: uppercase;
 }
 
-.ad-text {
+.plan-text {
     display: -webkit-box;
     margin-top: 8px;
     overflow: hidden;
@@ -3593,13 +3593,48 @@ a {
     line-clamp: 4;
 }
 
-.ad-foot {
+/* Descuento: la cifra en grande y, debajo, cómo se usa */
+.plan-discount {
+    margin-top: 14px;
+    color: var(--red);
+    font-size: clamp(46px, 5vw, 60px);
+    font-weight: 800;
+    letter-spacing: -0.08em;
+    line-height: 0.9;
+    overflow-wrap: anywhere;
+}
+
+.plan-how {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    background: var(--bg);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.plan-how strong {
+    font-weight: 800;
+}
+
+.plan-note {
+    margin-top: 10px;
+    color: #555;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+}
+
+.plan-foot {
     margin-top: auto;
     padding-top: 18px;
 }
 
-.ad-cta,
-.tablon-offer-btn {
+.plan-cta {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -3623,130 +3658,133 @@ a {
     transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
-.ad-cta:hover,
-.ad-cta:focus-visible,
-.tablon-offer-btn:hover,
-.tablon-offer-btn:focus-visible {
+.plan-cta:hover,
+.plan-cta:focus-visible {
     background: var(--red);
     border-color: var(--red);
     transform: scale(1.02);
 }
 
-.ad-arrow {
+.plan-arrow {
     flex-shrink: 0;
     width: 0.9em;
     height: 0.9em;
 }
 
-.tablon-embed-note .ad-arrow {
+.planes-embed-note .plan-arrow {
     margin-left: 4px;
     vertical-align: -0.1em;
 }
 
-.ad-cta.is-off {
-    border-color: #b5b5b5;
-    background: transparent;
-    color: #777;
-    cursor: default;
-    transform: none;
-}
-
-/* Destacado: ocupa la fila entera, en rojo */
-.ad.is-featured {
+/* Destacado: ocupa la fila entera, en negro y con el borde iluminado */
+.plan.is-featured {
     grid-column: 1 / -1;
-    background: var(--red);
-    color: var(--white);
-}
-
-.ad.is-featured .ad-category,
-.ad.is-featured .ad-text {
-    color: var(--white);
-}
-
-.ad.is-featured .ad-cta {
-    border-color: var(--white);
-    background: var(--white);
-    color: var(--red);
-}
-
-.ad.is-featured .ad-cta:hover,
-.ad.is-featured .ad-cta:focus-visible {
-    border-color: var(--black);
     background: var(--black);
     color: var(--white);
+    box-shadow: 0 0 0 3px var(--red), 0 0 34px 2px rgb(255 1 0 / 55%);
 }
 
-.ad.is-featured .ad-cta.is-off {
-    border-color: rgb(255 255 255 / 60%);
-    background: transparent;
-    color: var(--white);
+.plan.is-featured .plan-text {
+    color: rgb(255 255 255 / 82%);
+}
+
+.plan.is-featured .plan-note {
+    color: rgb(255 255 255 / 70%);
+}
+
+.plan.is-featured .plan-how {
+    background: rgb(255 255 255 / 12%);
+}
+
+.plan.is-featured .plan-cta {
+    border-color: var(--red);
+    background: var(--red);
+}
+
+.plan.is-featured .plan-cta:hover,
+.plan.is-featured .plan-cta:focus-visible {
+    border-color: var(--white);
+    background: var(--white);
+    color: var(--black);
+}
+
+@keyframes plan-glow {
+    50% {
+        box-shadow: 0 0 0 3px var(--red), 0 0 52px 8px rgb(255 1 0 / 75%);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .plan.is-featured {
+        animation: plan-glow 3.2s ease-in-out infinite;
+    }
 }
 
 @media (min-width: 701px) {
-    .ad.is-featured {
+    .plan.is-featured {
         flex-direction: row;
     }
 
-    .ad.is-featured .ad-media {
+    .plan.is-featured .plan-media {
         flex: 0 0 min(38%, 400px);
     }
 
-    .ad.is-featured.is-plain .ad-media {
+    .plan.is-featured.is-plain .plan-media {
         aspect-ratio: 4 / 3;
     }
 
-    .ad.is-featured .ad-body {
+    .plan.is-featured .plan-body {
+        flex: 1;
         justify-content: center;
         padding: clamp(24px, 4vw, 52px);
     }
 
-    .ad.is-featured .ad-body h2 {
+    .plan.is-featured .plan-body h2 {
         font-size: clamp(38px, 5vw, 64px);
         line-height: 0.92;
     }
 
-    .ad.is-featured .ad-when {
+    .plan.is-featured .plan-when {
         margin-top: 16px;
         font-size: 20px;
     }
 
-    .ad.is-featured .ad-text {
+    .plan.is-featured .plan-text {
         max-width: 520px;
         margin-top: 12px;
         font-size: 17px;
     }
 
-    .ad.is-featured .ad-foot {
+    .plan.is-featured .plan-discount {
+        font-size: clamp(64px, 8vw, 96px);
+    }
+
+    .plan.is-featured .plan-how {
+        align-self: flex-start;
+        max-width: 520px;
+        font-size: 17px;
+    }
+
+    .plan.is-featured .plan-foot {
         margin-top: 0;
         padding-top: 28px;
     }
 
-    .ad.is-featured .ad-cta {
+    .plan.is-featured .plan-cta {
         width: auto;
         min-width: 260px;
         display: inline-flex;
     }
 }
 
-.ad.is-finished {
-    opacity: 0.62;
-}
-
-.ad.is-finished .ad-media img {
-    filter: grayscale(1);
-}
-
-.ad.is-finished .ad-category {
-    color: var(--black);
-}
-
-/* Ventana del anuncio */
-.tablon-dialog {
+/* Venta de entradas dentro de la web */
+.planes-dialog {
     position: fixed;
     inset: 0;
-    width: min(460px, calc(100vw - 32px));
+    width: min(1040px, calc(100vw - 32px));
     max-width: none;
-    max-height: calc(100dvh - 32px);
+    height: min(880px, calc(100dvh - 32px));
+    max-height: none;
     margin: auto;
     padding: 0;
     border: 0;
@@ -3756,20 +3794,15 @@ a {
     overflow: hidden;
 }
 
-.tablon-dialog[open] {
+.planes-dialog[open] {
     display: flex;
 }
 
-.tablon-dialog::backdrop {
+.planes-dialog::backdrop {
     background: rgb(0 0 0 / 72%);
 }
 
-.tablon-dialog.is-embed {
-    width: min(1040px, calc(100vw - 32px));
-    height: min(880px, calc(100dvh - 32px));
-}
-
-.tablon-sheet {
+.planes-sheet {
     flex: 1;
     min-width: 0;
     min-height: 0;
@@ -3777,7 +3810,7 @@ a {
     flex-direction: column;
 }
 
-.tablon-sheet-bar {
+.planes-sheet-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -3787,7 +3820,7 @@ a {
     color: var(--white);
 }
 
-.tablon-sheet-title {
+.planes-sheet-title {
     min-width: 0;
     overflow: hidden;
     font-size: 16px;
@@ -3798,7 +3831,7 @@ a {
     white-space: nowrap;
 }
 
-.tablon-sheet-close {
+.planes-sheet-close {
     flex-shrink: 0;
     height: 38px;
     padding: 0 16px;
@@ -3813,22 +3846,21 @@ a {
     cursor: pointer;
 }
 
-.tablon-sheet-close:hover,
-.tablon-sheet-close:focus-visible {
+.planes-sheet-close:hover,
+.planes-sheet-close:focus-visible {
     border-color: var(--black);
     background: var(--black);
     color: var(--white);
 }
 
-.tablon-sheet-body {
+.planes-sheet-body {
     flex: 1;
     min-height: 0;
     display: flex;
     flex-direction: column;
-    overflow: auto;
 }
 
-.tablon-embed-note {
+.planes-embed-note {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -3842,20 +3874,20 @@ a {
     letter-spacing: -0.02em;
 }
 
-.tablon-embed-note a {
+.planes-embed-note a {
     color: var(--white);
     font-weight: 800;
     text-underline-offset: 3px;
 }
 
-.tablon-embed {
+.planes-embed {
     position: relative;
     flex: 1;
     min-height: 0;
     background: var(--white);
 }
 
-.tablon-embed-loading {
+.planes-embed-loading {
     position: absolute;
     inset: 0;
     display: grid;
@@ -3865,7 +3897,7 @@ a {
     letter-spacing: -0.04em;
 }
 
-.tablon-embed iframe {
+.planes-embed iframe {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -3873,130 +3905,54 @@ a {
     border: 0;
 }
 
-.tablon-embed iframe.is-loaded {
+.planes-embed iframe.is-loaded {
     background: var(--white);
 }
 
-.tablon-offer {
-    display: flex;
-    flex-direction: column;
-    padding: 24px 22px 26px;
-}
-
-.tablon-offer h2 {
-    font-size: clamp(28px, 7vw, 36px);
-}
-
-.tablon-offer-text {
-    margin-top: 14px;
-    font-size: 16px;
-    font-weight: 500;
-    letter-spacing: -0.02em;
-    line-height: 1.45;
-    white-space: pre-line;
-}
-
-.tablon-offer-btn {
-    margin-top: 20px;
-}
-
-.tablon-offer-hint {
-    margin-top: 10px;
-    color: #555;
-    font-size: 13px;
-    font-weight: 600;
-    text-align: center;
-}
-
-.tablon-code {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-top: 20px;
-    padding: 14px 14px 14px 20px;
-    border: 2px dashed var(--red);
-    border-radius: 20px;
-    background: var(--bg);
-}
-
-.tablon-code-value {
-    min-width: 0;
-    overflow-wrap: anywhere;
-    font-size: clamp(24px, 7vw, 34px);
-    font-weight: 800;
-    letter-spacing: -0.04em;
-    line-height: 1;
-    user-select: all;
-}
-
-.tablon-code button {
-    flex-shrink: 0;
-    min-height: 40px;
-    padding: 6px 16px;
-    border: 0;
-    border-radius: 999px;
-    background: var(--red);
-    color: var(--white);
-    font: inherit;
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: -0.04em;
-    text-transform: uppercase;
-    cursor: pointer;
-}
-
-.tablon-code button:hover,
-.tablon-code button:focus-visible {
-    background: var(--black);
-}
-
 @media (max-width: 960px) {
-    .tablon-grid {
+    .planes-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
 @media (max-width: 700px) {
-    .tablon-filters {
+    .planes-filters {
         flex-wrap: nowrap;
-        margin: 0 calc(var(--pad) * -1);
+        margin-left: calc(var(--pad) * -1);
+        margin-right: calc(var(--pad) * -1);
         padding: 0 var(--pad);
         overflow-x: auto;
         scrollbar-width: none;
     }
 
-    .tablon-filters::-webkit-scrollbar {
+    .planes-filters::-webkit-scrollbar {
         display: none;
     }
 
-    .tablon-status,
-    .tablon-empty {
+    .planes-status,
+    .planes-empty {
         font-size: 16px;
     }
 
-    .tablon-dialog.is-embed {
+    .planes-dialog {
         width: 100vw;
         height: 100dvh;
-        max-height: none;
         border-radius: 0;
     }
 }
 
 @media (max-width: 560px) {
-    .tablon-grid {
+    .planes-grid {
         grid-template-columns: 1fr;
     }
 
-    .ad-body h2 {
+    .plan-body h2 {
         font-size: 28px;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .ad-cta,
-    .tablon-offer-btn {
+    .plan-cta {
         transition: none;
     }
 }

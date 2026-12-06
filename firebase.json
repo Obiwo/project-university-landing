@@ -10,6 +10,10 @@
       "public/**"
     ],
     "cleanUrls": true,
-    "trailingSlash": false
+    "trailingSlash": false,
+    "redirects": [
+      { "source": "/tablon", "destination": "/planes", "type": 301 },
+      { "source": "/tablon.html", "destination": "/planes", "type": 301 }
+    ]
   }
 }

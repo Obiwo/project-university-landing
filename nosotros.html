@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosotros · Project University</title>
+    <meta name="description" content="Project University es la comunidad universitaria de Aragón, hecha por y para estudiantes.">
+    <link rel="icon" href="assets/fav-icon.png" type="image/png">
+    <link rel="apple-touch-icon" href="assets/fav-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="theme-color" content="#ff0100">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="page about-page">
+        <header class="legal-hero pisos-hero">
+            <a class="legal-logo" href="/">
+                <img src="assets/logo-white.png" alt="Project University" width="88" height="88">
+            </a>
+            <p class="legal-kicker">CONÓCENOS</p>
+            <h1>Nosotros</h1>
+            <p class="legal-lead">La comunidad universitaria de Aragón, hecha por y para estudiantes.</p>
+            <a class="btn btn-on-red" href="/">
+                Volver
+                <img src="assets/arrow-red.svg" alt="" width="22" height="22">
+            </a>
+        </header>
+
+        <div class="legal-body">
+            <section class="legal-panel">
+                <p class="eyebrow">LA HISTORIA</p>
+                <h2>Quiénes somos</h2>
+                <!-- El texto se cambia en el panel (Multisección → Nosotros). Este es el de reserva. -->
+                <div class="about-text about-live" id="about-story">
+                    <p>Project University es la mayor comunidad universitaria de Aragón. Está hecha por y para estudiantes: un sitio donde conectar, encontrar y disfrutar de todo lo que necesitas mientras estudias.</p>
+                </div>
+            </section>
+
+            <section class="about-figures about-live" id="about-figures" aria-label="La comunidad en cifras" hidden></section>
+
+            <section class="about-grid" aria-label="Qué hay en Project University">
+                <a class="about-card" href="grupos.html">
+                    <p class="eyebrow">WHATSAPP</p>
+                    <h2>Grupos</h2>
+                    <p>Carreras, facultades y compraventa. Encuentra el tuyo y entra con un click.</p>
+                    <span class="btn btn-on-black">
+                        Entrar
+                        <img src="assets/arrow-black.svg" alt="" width="22" height="22">
+                    </span>
+                </a>
+                <a class="about-card" href="pisos.html">
+                    <p class="eyebrow">ENCUENTRA</p>
+                    <h2>Pisos</h2>
+                    <p>Habitaciones y pisos para estudiantes.</p>
+                    <span class="btn btn-on-black">
+                        Entrar
+                        <img src="assets/arrow-black.svg" alt="" width="22" height="22">
+                    </span>
+                </a>
+                <a class="about-card" href="planes.html">
+                    <p class="eyebrow">DESCUBRE</p>
+                    <h2>Planes</h2>
+                    <p>Eventos, descuentos y collabs para universitarios en Zaragoza.</p>
+                    <span class="btn btn-on-black">
+                        Entrar
+                        <img src="assets/arrow-black.svg" alt="" width="22" height="22">
+                    </span>
+                </a>
+                <a class="about-card" href="viajes.html">
+                    <p class="eyebrow">PRÓXIMAMENTE</p>
+                    <h2>Viajes</h2>
+                    <p>Escapadas para universitarios. Apúntate y te avisamos cuando salgan.</p>
+                    <span class="btn btn-on-black">
+                        Escápate
+                        <img src="assets/arrow-black.svg" alt="" width="22" height="22">
+                    </span>
+                </a>
+            </section>
+
+            <section class="legal-panel legal-panel-red legal-panel-last">
+                <p class="eyebrow">CONTACTO</p>
+                <h2>¿Hablamos?</h2>
+                <p>Dudas, ideas o propuestas para la comunidad. Escríbenos por el canal que prefieras.</p>
+                <a class="btn btn-on-red" href="contacto.html">
+                    Contacto
+                    <img src="assets/arrow-red.svg" alt="" width="22" height="22">
+                </a>
+            </section>
+        </div>
+
+        <footer class="site-footer">
+            <nav class="footer-links">
+                <a href="/cookies">Cookies</a>
+                <a href="/#privacidad">Política de privacidad</a>
+                <a href="/#aviso-legal">Aviso Legal</a>
+            </nav>
+            <p>© 2026 Project University. Todos los derechos reservados.</p>
+        </footer>
+    </main>
+
+    <script src="https://www.gstatic.com/firebasejs/11.4.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore-compat.js"></script>
+    <script src="nosotros.js"></script>
+</body>
+</html>

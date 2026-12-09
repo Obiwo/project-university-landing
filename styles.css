@@ -3957,6 +3957,147 @@ a {
     }
 }
 
+/* ========== NOSOTROS Y CONTACTO ========== */
+/* Lo que llega del panel entra ya colocado, sin que se vea el cambio de texto */
+.about-live {
+    transition: opacity 0.2s ease;
+}
+
+.about-live.is-loading {
+    opacity: 0;
+}
+
+.about-text p {
+    max-width: 46em;
+    white-space: pre-line;
+}
+
+/* Las cifras van juntas en un panel blanco: así no se confunden con las tarjetas negras, que sí se pulsan */
+.about-figures {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px clamp(32px, 6vw, 80px);
+    border-radius: var(--radius);
+    padding: clamp(24px, 3vw, 40px);
+    background: var(--white);
+    color: var(--black);
+}
+
+.about-figures[hidden] {
+    display: none;
+}
+
+.about-figure-value {
+    font-size: clamp(44px, 6vw, 72px);
+    font-weight: 800;
+    letter-spacing: -0.08em;
+    line-height: 0.95;
+    overflow-wrap: anywhere;
+}
+
+.about-figure .eyebrow {
+    margin-top: 6px;
+    color: var(--red);
+    font-size: 14px;
+}
+
+/* Tarjetas que llevan a una sección o a un canal de contacto: se pulsa la tarjeta entera */
+.about-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap);
+}
+
+.about-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    border-radius: var(--radius);
+    padding: clamp(24px, 3vw, 40px);
+    background: var(--black);
+    color: var(--white);
+    transition: background-color 0.5s ease;
+}
+
+.about-card:hover,
+.about-card:focus-visible {
+    background: var(--red);
+}
+
+.about-card .eyebrow {
+    margin-bottom: 8px;
+    color: var(--red);
+    font-size: 14px;
+    transition: color 0.5s ease;
+}
+
+.about-card:hover .eyebrow,
+.about-card:focus-visible .eyebrow {
+    color: var(--white);
+}
+
+.about-card h2 {
+    max-width: 100%;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 800;
+    letter-spacing: -0.08em;
+    line-height: 0.95;
+    overflow-wrap: anywhere;
+}
+
+.about-card p:not(.eyebrow) {
+    margin: 16px 0 28px;
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    line-height: 1.35;
+}
+
+.about-card .btn {
+    margin-top: auto;
+}
+
+/* Un correo o un teléfono son más largos que el nombre de una sección */
+.contact-grid .about-card h2 {
+    font-size: clamp(26px, 3.2vw, 40px);
+    line-height: 1.05;
+}
+
+.contact-grid .about-card h2.is-long {
+    font-size: clamp(20px, 2.2vw, 28px);
+    letter-spacing: -0.06em;
+    line-height: 1.15;
+}
+
+.contact-grid .about-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+}
+
+.legal-panel .contact-note {
+    margin-top: 0;
+    font-weight: 700;
+    white-space: pre-line;
+}
+
+@media (max-width: 800px) {
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-card p:not(.eyebrow) {
+        font-size: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .about-live,
+    .about-card,
+    .about-card .eyebrow {
+        transition: none;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .grupo-skel,
     .grupo-rows-wrap,

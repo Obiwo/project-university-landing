@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto · Project University</title>
+    <meta name="description" content="Escribe a Project University, la comunidad universitaria de Aragón.">
+    <link rel="icon" href="assets/fav-icon.png" type="image/png">
+    <link rel="apple-touch-icon" href="assets/fav-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="theme-color" content="#ff0100">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="page about-page">
+        <header class="legal-hero pisos-hero">
+            <a class="legal-logo" href="/">
+                <img src="assets/logo-white.png" alt="Project University" width="88" height="88">
+            </a>
+            <p class="legal-kicker">ESCRÍBENOS</p>
+            <h1>Contacto</h1>
+            <p class="legal-lead">Dudas, ideas o colaboraciones. Elige el canal que prefieras.</p>
+            <a class="btn btn-on-red" href="/">
+                Volver
+                <img src="assets/arrow-red.svg" alt="" width="22" height="22">
+            </a>
+        </header>
+
+        <div class="legal-body">
+            <!-- Los canales se cambian en el panel (Multisección → Nosotros). Estos son los de reserva. -->
+            <section class="about-grid contact-grid about-live" id="contact-grid" aria-label="Canales de contacto">
+                <a class="about-card" href="https://www.instagram.com/projectuniversity_/" target="_blank" rel="noopener noreferrer">
+                    <p class="eyebrow">INSTAGRAM</p>
+                    <h2>@projectuniversity_</h2>
+                    <p>Síguenos o escríbenos por mensaje directo.</p>
+                    <span class="btn btn-on-black">
+                        Abrir
+                        <img src="assets/arrow-black.svg" alt="" width="22" height="22">
+                    </span>
+                </a>
+                <a class="about-card" href="https://www.tiktok.com/@projectuniversity_" target="_blank" rel="noopener noreferrer">
+                    <p class="eyebrow">TIKTOK</p>
+                    <h2>@projectuniversity_</h2>
+                    <p>Lo último de la comunidad, en vídeo.</p>
+                    <span class="btn btn-on-black">
+                        Abrir
+                        <img src="assets/arrow-black.svg" alt="" width="22" height="22">
+                    </span>
+                </a>
+            </section>
+
+            <section class="legal-panel about-live" id="contact-note" hidden></section>
+
+            <section class="legal-panel legal-panel-last">
+                <p class="eyebrow">NOSOTROS</p>
+                <h2>¿Quiénes somos?</h2>
+                <p>La comunidad universitaria de Aragón, hecha por y para estudiantes.</p>
+                <a class="btn btn-solid" href="nosotros.html">
+                    Nosotros
+                    <img src="assets/arrow-white.svg" alt="" width="22" height="22">
+                </a>
+            </section>
+        </div>
+
+        <footer class="site-footer">
+            <nav class="footer-links">
+                <a href="/cookies">Cookies</a>
+                <a href="/#privacidad">Política de privacidad</a>
+                <a href="/#aviso-legal">Aviso Legal</a>
+            </nav>
+            <p>© 2026 Project University. Todos los derechos reservados.</p>
+        </footer>
+    </main>
+
+    <script src="https://www.gstatic.com/firebasejs/11.4.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore-compat.js"></script>
+    <script src="nosotros.js"></script>
+</body>
+</html>

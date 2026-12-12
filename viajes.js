@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
     const RECORD_KEY = "pu-viajes-record";
-    const LIST_KEY = "pu-viajes-lista";
+    const WAITLIST_URL = "https://us-central1-project-university-fire.cloudfunctions.net/viajes-waitlist";
     const PX_PER_KM = 3400;
 
     const canvas = document.getElementById("flight");
@@ -15,6 +15,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const form = document.getElementById("waitlist-form");
     const thanks = document.querySelector("[data-thanks]");
     const formError = document.querySelector("[data-form-error]");
+    const submitButton = form.querySelector('button[type="submit"]');
+    const submitLabel = submitButton.querySelector("[data-submit-label]");
+    let sending = false;
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const palette = { k: "#000000", w: "#ffffff", r: "#ff0100" };
@@ -417,28 +420,33 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        const entry = {
-            nombre,
-            contacto,
-            universidad,
-            tipo,
-            at: new Date().toISOString(),
-        };
-
-        try {
-            const current = JSON.parse(localStorage.getItem(LIST_KEY) || "[]");
-            const list = Array.isArray(current) ? current : [];
-            list.push(entry);
-            localStorage.setItem(LIST_KEY, JSON.stringify(list));
-        } catch {
-            showError("No hemos podido guardar el aviso en este navegador.");
-            return;
-        }
-
-        form.reset();
-        form.hidden = true;
-        thanks.hidden = false;
+        send({ name: nombre, contact: contacto, university: universidad, trip: tipo, consent: true });
     });
+
+    // La lista de espera la guarda la Cloud Function viajes-waitlist; el panel la enseña en Viajes
+    async function send(entry) {
+        if (sending) return;
+        sending = true;
+        submitButton.disabled = true;
+        submitLabel.textContent = "Enviando…";
+        try {
+            const response = await fetch(WAITLIST_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(entry),
+            });
+            if (!response.ok) throw new Error(`waitlist-${response.status}`);
+            form.reset();
+            form.hidden = true;
+            thanks.hidden = false;
+        } catch {
+            showError("No hemos podido apuntarte. Revisa la conexión e inténtalo otra vez.");
+        } finally {
+            sending = false;
+            submitButton.disabled = false;
+            submitLabel.textContent = "Apuntarme";
+        }
+    }
 
     function showError(message) {
         formError.hidden = false;
